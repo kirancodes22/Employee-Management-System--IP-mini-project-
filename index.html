@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <style>
+        /* ===== Modern Dark Professional UI ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #1e293b, #020617);
+    color: #e2e8f0;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container */
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* ===== Header ===== */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    margin-top: 5px;
+}
+
+/* ===== Card (Glass Effect) ===== */
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: rgba(255,255,255,0.15);
+}
+
+.card h2 {
+    margin-bottom: 18px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #f1f5f9;
+}
+
+/* ===== Form ===== */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: #e2e8f0;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #6366f1;
+    background: rgba(255,255,255,0.08);
+}
+
+/* ===== Buttons ===== */
+.btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+/* Primary Glow Button */
+.btn-primary {
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    color: #020617;
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(250, 204, 21, 0.6);
+}
+
+/* Secondary Buttons */
+.btn-success {
+    background: #22c55e;
+    color: #020617;
+}
+
+.btn-danger {
+    background: #ef4444;
+    color: white;
+}
+
+/* ===== Employee Grid ===== */
+.employee-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+}
+
+/* ===== Employee Card ===== */
+.employee-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: 0.3s;
+}
+
+.employee-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.2);
+}
+
+/* Name */
+.employee-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Badge */
+.employee-department {
+    background: rgba(99,102,241,0.2);
+    color: #a5b4fc;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* Info */
+.employee-info {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+/* Stats */
+.employee-stats {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.stat-value {
+    color: #facc15;
+    font-weight: 600;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* ===== Modal ===== */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2,6,23,0.8);
+    backdrop-filter: blur(6px);
+}
+
+.modal-content {
+    background: #020617;
+    margin: 5% auto;
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+    
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1><i class="fas fa-users"></i> Employee Management System</h1>
+            <p class="subtitle">Manage profiles, attendance, leaves, and performance reviews</p>
+        </header>
+
+        <!-- Add Employee Form -->
+        <section class="card">
+            <h2><i class="fas fa-user-plus"></i> Add New Employee</h2>
+            <form id="addEmployeeForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="john@company.com" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" required>
+                            <option value="">Select Department</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Sales">Sales</option>
+                            <option value="HR">HR</option>
+                            <option value="Finance">Finance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="position">Position</label>
+                        <input type="text" id="position" placeholder="Software Engineer" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus-circle"></i> Add Employee
+                </button>
+            </form>
+        </section>
+
+        <!-- Employee List -->
+        <section class="card">
+            <h2><i class="fas fa-list"></i> Employee Directory</h2>
+            <div id="employeeList" class="employee-grid">
+                <!-- Employees will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Action Modals (Hidden by default) -->
+        <div id="attendanceModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Mark Attendance</h3>
+                <form id="attendanceForm">
+                    <input type="hidden" id="attendanceEmployeeId">
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="attendanceStatus" required>
+                            <option value="present">Present</option>
+                            <option value="absent">Absent</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Attendance</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="leaveModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Request Leave</h3>
+                <form id="leaveForm">
+                    <input type="hidden" id="leaveEmployeeId">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" id="leaveStart" required>
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="date" id="leaveEnd" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason</label>
+                        <textarea id="leaveReason" rows="3" placeholder="Reason for leave..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="reviewModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Add Performance Review</h3>
+                <form id="reviewForm">
+                    <input type="hidden" id="reviewEmployeeId">
+                    <div class="form-group">
+                        <label>Rating (1-5)</label>
+                        <select id="reviewRating" required>
+                            <option value="1">1 - Needs Improvement</option>
+                            <option value="2">2 - Below Average</option>
+                            <option value="3">3 - Meets Expectations</option>
+                            <option value="4">4 - Exceeds Expectations</option>
+                            <option value="5">5 - Outstanding</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Reviewer Name</label>
+                        <input type="text" id="reviewerName" placeholder="Manager Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Comments</label>
+                        <textarea id="reviewComments" rows="3" placeholder="Review comments..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Review</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+   <script>
+    // script.js - Frontend logic for our Employee Management System
+// Purpose: Handle user interactions and communicate with the backend API
+
+// ========== GLOBAL VARIABLES ==========
+let currentEmployees = [];
+
+// ========== INITIALIZATION ==========
+// When the page loads, fetch and display employees
+document.addEventListener('DOMContentLoaded', () => {
+    loadEmployees();
+    setupEventListeners();
+});
+
+// ========== EVENT LISTENERS SETUP ==========
+function setupEventListeners() {
+    // Form submissions
+    document.getElementById('addEmployeeForm').addEventListener('submit', handleAddEmployee);
+    document.getElementById('attendanceForm').addEventListener('submit', handleAttendanceSubmit);
+    document.getElementById('leaveForm').addEventListener('submit', handleLeaveSubmit);
+    document.getElementById('reviewForm').addEventListener('submit', handleReviewSubmit);
+    
+    // Modal close buttons
+    document.querySelectorAll('.close').forEach(closeBtn => {
+        closeBtn.addEventListener('click', closeAllModals);
+    });
+    
+    // Close modals when clicking outside
+    window.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal')) {
+            closeAllModals();
+        }
+    });
+}
+
+// ========== API FUNCTIONS ==========
+// These functions communicate with our backend server
+
+async function loadEmployees() {
+    try {
+        const response = await fetch('/api/employees');
+        currentEmployees = await response.json();
+        displayEmployees(currentEmployees);
+    } catch (error) {
+        console.error('Error loading employees:', error);
+        showNotification('Failed to load employees', 'error');
+    }
+}
+
+async function handleAddEmployee(e) {
+    e.preventDefault();
+    
+    const employeeData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        department: document.getElementById('department').value,
+        position: document.getElementById('position').value,
+        joinDate: new Date().toISOString().split('T')[0]
+    };
+    
+    try {
+        const response = await fetch('/api/employees', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(employeeData)
+        });
+        
+        if (response.ok) {
+            document.getElementById('addEmployeeForm').reset();
+            await loadEmployees();
+            showNotification('Employee added successfully!', 'success');
+        }
+    } catch (error) {
+        console.error('Error adding employee:', error);
+        showNotification('Failed to add employee', 'error');
+    }
+}
+
+async function deleteEmployee(id) {
+    if (!confirm('Are you sure you want to delete this employee?')) return;
+    
+    try {
+        const response = await fetch(`/api/employees/${id}`, {
+            method: 'DELETE'
+        });
+        
+        if (response.ok) {
+            await loadEmployees();
+            showNotification('Employee deleted successfully!', 'success');
+        }
+    } catch (error) {
+        console.error('Error deleting employee:', error);
+        showNotification('Failed to delete employee', 'error');
+    }
+}
+
+async function handleAttendanceSubmit(e) {
+    e.preventDefault();
+    
+    const employeeId = document.getElementById('attendanceEmployeeId').value;
+    const status = document.getElementById('attendanceStatus').value;
+    
+    try {
+        const response = await fetch(`/api/employees/${employeeId}/attendance`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status })
+        });
+        
+        if (response.ok) {
+            closeAllModals();
+            await loadEmployees();
+            showNotification('Attendance marked successfully!', 'success');
+        }
+    } catch (error) {
+        console.error('Error marking attendance:', error);
+        showNotification('Failed to mark attendance', 'error');
+    }
+}
+
+async function handleLeaveSubmit(e) {
+    e.preventDefault();
+    
+    const employeeId = document.getElementById('leaveEmployeeId').value;
+    const leaveData = {
+        startDate: document.getElementById('leaveStart').value,
+        endDate: document.getElementById('leaveEnd').value,
+        reason: document.getElementById('leaveReason').value
+    };
+    
+    try {
+        const response = await fetch(`/api/employees/${employeeId}/leaves`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(leaveData)
+        });
+        
+        if (response.ok) {
+            closeAllModals();
+            document.getElementById('leaveForm').reset();
+            await loadEmployees();
+            showNotification('Leave request submitted!', 'success');
+        }
+    } catch (error) {
+        console.error('Error submitting leave:', error);
+        showNotification('Failed to submit leave request', 'error');
+    }
+}
+
+async function handleReviewSubmit(e) {
+    e.preventDefault();
+    
+    const employeeId = document.getElementById('reviewEmployeeId').value;
+    const reviewData = {
+        rating: parseInt(document.getElementById('reviewRating').value),
+        reviewer: document.getElementById('reviewerName').value,
+        comments: document.getElementById('reviewComments').value
+    };
+    
+    try {
+        const response = await fetch(`/api/employees/${employeeId}/reviews`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(reviewData)
+        });
+        
+        if (response.ok) {
+            closeAllModals();
+            document.getElementById('reviewForm').reset();
+            await loadEmployees();
+            showNotification('Review added successfully!', 'success');
+        }
+    } catch (error) {
+        console.error('Error adding review:', error);
+        showNotification('Failed to add review', 'error');
+    }
+}
+
+// ========== DISPLAY FUNCTIONS ==========
+
+function displayEmployees(employees) {
+    const container = document.getElementById('employeeList');
+    
+    if (employees.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-user-slash"></i>
+                <p>No employees yet. Add your first employee above!</p>
+            </div>
+        `;
+        return;
+    }
+    
+    container.innerHTML = employees.map(emp => createEmployeeCard(emp)).join('');
+}
+
+function createEmployeeCard(employee) {
+    // Calculate statistics
+    const totalAttendance = employee.attendance?.length || 0;
+    const presentDays = employee.attendance?.filter(a => a.status === 'present').length || 0;
+    const pendingLeaves = employee.leaves?.filter(l => l.status === 'pending').length || 0;
+    const avgRating = employee.performanceReviews?.length > 0
+        ? (employee.performanceReviews.reduce((sum, r) => sum + r.rating, 0) / employee.performanceReviews.length).toFixed(1)
+        : 'N/A';
+    
+    return `
+        <div class="employee-card">
+            <div class="employee-header">
+                <div>
+                    <h3 class="employee-name">${employee.name}</h3>
+                    <span class="employee-department">${employee.department}</span>
+                </div>
+                <button class="btn btn-danger btn-sm" onclick="deleteEmployee(${employee.id})">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            
+            <div class="employee-info">
+                <p><i class="fas fa-envelope"></i> ${employee.email}</p>
+                <p><i class="fas fa-briefcase"></i> ${employee.position}</p>
+                <p><i class="fas fa-calendar"></i> Joined: ${employee.joinDate}</p>
+            </div>
+            
+            <div class="employee-stats">
+                <div class="stat">
+                    <div class="stat-value">${presentDays}/${totalAttendance}</div>
+                    <div class="stat-label">Attendance</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">${pendingLeaves}</div>
+                    <div class="stat-label">Pending Leaves</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">${avgRating}</div>
+                    <div class="stat-label">Avg Rating</div>
+                </div>
+            </div>
+            
+            <div class="employee-actions">
+                <button class="btn btn-success btn-sm" onclick="openAttendanceModal(${employee.id})">
+                    <i class="fas fa-clock"></i> Attendance
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="openLeaveModal(${employee.id})">
+                    <i class="fas fa-calendar-plus"></i> Leave
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="openReviewModal(${employee.id})">
+                    <i class="fas fa-star"></i> Review
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+// ========== MODAL FUNCTIONS ==========
+
+function openAttendanceModal(employeeId) {
+    document.getElementById('attendanceEmployeeId').value = employeeId;
+    document.getElementById('attendanceModal').style.display = 'block';
+}
+
+function openLeaveModal(employeeId) {
+    document.getElementById('leaveEmployeeId').value = employeeId;
+    document.getElementById('leaveModal').style.display = 'block';
+}
+
+function openReviewModal(employeeId) {
+    document.getElementById('reviewEmployeeId').value = employeeId;
+    document.getElementById('reviewModal').style.display = 'block';
+}
+
+function closeAllModals() {
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.style.display = 'none';
+    });
+}
+
+// ========== UTILITY FUNCTIONS ==========
+
+function showNotification(message, type) {
+    // Create a simple notification
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 25px;
+        background: ${type === 'success' ? '#48bb78' : '#e53e3e'};
+        color: white;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        z-index: 9999;
+        animation: slideIn 0.3s;
+    `;
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.remove();
+    }, 3000);
+}
+
+// Make functions available globally for onclick handlers
+window.deleteEmployee = deleteEmployee;
+window.openAttendanceModal = openAttendanceModal;
+window.openLeaveModal = openLeaveModal;
+window.openReviewModal = openReviewModal;
+   </script>
+</body>
+</html>
+
