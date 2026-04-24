@@ -1,0 +1,113 @@
+[
+  {
+    "id": 1776435240674,
+    "name": "Kiran Singh",
+    "email": "kiran@gmail.com",
+    "department": "Engineering",
+    "position": "developer",
+    "joinDate": "2026-04-17",
+    "attendance": [
+      {
+        "date": "2026-04-17",
+        "status": "present"
+      },
+      {
+        "date": "2026-04-17",
+        "status": "present"
+      },
+      {
+        "date": "2026-04-17",
+        "status": "present"
+      }
+    ],
+    "leaves": [],
+    "performanceReviews": [
+      {
+        "id": 1776435773909,
+        "date": "2026-04-17",
+        "rating": 5,
+        "comments": "best",
+        "reviewer": "rakesh sharma"
+      }
+    ]
+  },
+  {
+    "id": 1776435527996,
+    "name": "priya sharma",
+    "email": "priya@gmail.com",
+    "department": "Marketing",
+    "position": "marketing manager",
+    "joinDate": "2026-04-17",
+    "attendance": [
+      {
+        "date": "2026-04-17",
+        "status": "present"
+      },
+      {
+        "date": "2026-04-17",
+        "status": "present"
+      },
+      {
+        "date": "2026-04-17",
+        "status": "absent"
+      }
+    ],
+    "leaves": [
+      {
+        "id": 1776435620923,
+        "startDate": "2026-03-31",
+        "endDate": "2026-04-02",
+        "reason": "marketing conference",
+        "status": "pending"
+      }
+    ],
+    "performanceReviews": [
+      {
+        "id": 1776435687990,
+        "date": "2026-04-17",
+        "rating": 1,
+        "comments": "great compagin result",
+        "reviewer": "rakesh sharma"
+      },
+      {
+        "id": 1776435716251,
+        "date": "2026-04-17",
+        "rating": 4,
+        "comments": "best\n",
+        "reviewer": "rakesh sharma"
+      }
+    ]
+  },
+  {
+    "id": 1776435830417,
+    "name": "Anjali desai",
+    "email": "anjali@gmail.com",
+    "department": "HR",
+    "position": "HR business partner",
+    "joinDate": "2026-04-17",
+    "attendance": [
+      {
+        "date": "2026-04-17",
+        "status": "present"
+      },
+      {
+        "date": "2026-04-17",
+        "status": "present"
+      },
+      {
+        "date": "2026-04-17",
+        "status": "absent"
+      }
+    ],
+    "leaves": [],
+    "performanceReviews": [
+      {
+        "id": 1776435874010,
+        "date": "2026-04-17",
+        "rating": 3,
+        "comments": "good",
+        "reviewer": "rakesh sharma"
+      }
+    ]
+  }
+]
